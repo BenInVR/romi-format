@@ -3,7 +3,7 @@
 **Version:** 2 (mesh block v2, backward compatible with v1)
 **Status:** stable
 **Reference reader:** [`tools/romi_reader.py`](../tools/romi_reader.py)
-**Reference writer:** `pgd_model_builder.py` → `export_romi_package()`
+**Reference writer:** [`tools/pgd_model_builder.py`](../tools/pgd_model_builder.py) → `export_romi_package()`
 
 A `.romi` (*Reduced Order Model for Injection*) file is a self-contained package that holds:
 
@@ -97,7 +97,9 @@ Both `aa.bin` and `ff.bin` use the same **matrix encoding**:
 - Row `3i + c` holds component `c ∈ {X, Y, Z}` of node `i`: **XYZ interleaved**.
 - Row order follows **the node order of the `model` block** (the writer
   permutes the rows when the DOE results use a different node order, see §5).
-- Column `k` is the spatial mode `F_k(x)`. The modes are orthonormal.
+- Column `k` is the spatial mode `F_k(x)`. The modes are orthonormal. The
+  reference writer makes the largest-magnitude entry of each mode positive
+  (the sign of a mode and of its weights is otherwise arbitrary).
 
 ### 3.2 `aa.bin` — regression coefficients `A`
 

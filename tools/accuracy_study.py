@@ -13,7 +13,7 @@ Error of a run j: ||u_j - u_hat_j|| / ||u_j|| over the whole field (all nodes, X
 Usage:
     python accuracy_study.py DOE.db material_config.json [--modes 2 4 6 8 10 15] [--out results.json]
 
-Requires pgd_model_builder.py on the Python path (extraction and material config).
+Uses pgd_model_builder.py (same folder) for the DOE extraction and the material configuration.
 """
 
 import argparse

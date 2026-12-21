@@ -21,6 +21,7 @@ regression on process and material descriptors.
 | [`docs/pgd-method.md`](docs/pgd-method.md) | Equations: separated representation, regression, viscosity descriptors |
 | [`viewer/`](viewer/) | Minimal web viewer to test a `.romi` file in the browser |
 | [`examples/IPC_PP_demo.romi`](examples/IPC_PP_demo.romi) | Example model: polypropylene part, 53 647 nodes, 10 modes |
+| [`tools/pgd_model_builder.py`](tools/pgd_model_builder.py) | Model builder: DOE database → `.romi` (GUI and command line) |
 | [`tools/romi_reader.py`](tools/romi_reader.py) | Reference reader and evaluator (Python + numpy) |
 | [`tools/accuracy_study.py`](tools/accuracy_study.py) | Accuracy study on a DOE (training, leave-one-out, leave-one-material-out) |
 | [`CITATION.cff`](CITATION.cff), [`references.bib`](references.bib) | How to cite |
@@ -65,7 +66,19 @@ material, and scale the displacement. The viscosity descriptors a(T), b(T)
 are shown read-only: they are computed from the material's viscosity law and
 the melt temperature, and are inputs of the model, not user settings.
 
-## Python
+## Build a model from your DOE
+
+```bash
+pip install numpy scipy        # scipy is optional (faster SVD)
+python tools/pgd_model_builder.py                          # graphical interface
+python tools/pgd_model_builder.py --db DOE.db --template materials.json      # config template
+python tools/pgd_model_builder.py --db DOE.db --config materials.json --out build        --nodes nodes.csv --elements elements.csv --name my_part         # -> build/my_part.romi
+```
+
+Input formats (DOE table, mesh files, material configuration) are described in
+[`docs/software-spec.md`](docs/software-spec.md).
+
+## Read a model in Python
 
 Python ≥ 3.10 and numpy:
 

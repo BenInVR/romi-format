@@ -1,8 +1,9 @@
 # PGD model builder — software specification
 
-The *PGD model builder* is the test and reference software that turns a design
-of experiments (DOE) of injection-moulding simulations into a reduced-order
-model, packaged as a [`.romi`](romi-format.md) file.
+The *PGD model builder* ([`tools/pgd_model_builder.py`](../tools/pgd_model_builder.py))
+is the test and reference software that turns a design of experiments (DOE) of
+injection-moulding simulations into a reduced-order model, packaged as a
+[`.romi`](romi-format.md) file.
 
 ```
  DOE database (SQLite) ─┐
@@ -114,6 +115,19 @@ config are excluded from training. Keys starting with `_` are comments.
 | Model name | – | File name of the `.romi` output |
 | Output directory | – | Where all outputs are written |
 
+### 2.6 Running the builder
+
+| Mode | Command |
+|---|---|
+| Graphical interface | `python tools/pgd_model_builder.py` |
+| Configuration template | `python tools/pgd_model_builder.py --db DOE.db --template materials.json [--materials-dir DIR]` |
+| Build | `python tools/pgd_model_builder.py --db DOE.db --config materials.json --out OUT [--nodes N.csv --elements E.csv --name NAME] [--modes 10] [--materials M1 M2 …] [--export-runs] [--export-snapshot]` |
+
+The template lists every material of the DOE; materials whose name matches a
+material JSON of `--materials-dir` point to it, the others get zero
+coefficients to fill in. In the interface, materials can also be unticked to
+exclude them from training.
+
 ## 3. Processing
 
 1. **Extraction** — read the `DOE` table in read-only mode, parse every
@@ -122,7 +136,8 @@ config are excluded from training. Keys starting with `_` are comments.
 2. **Material descriptors** — compute `(a0, b0[, c0], a1, b1[, c1])` per
    material ([pgd-method.md §5](pgd-method.md#5-viscosity-descriptors)).
 3. **Grouping** — split experiments by material family; one model per family.
-4. **Separated representation** — truncated SVD of each family snapshot,
+4. **Separated representation** — truncated SVD (deterministic start vector,
+   sign of each mode fixed, so that two builds give identical files) of each family snapshot,
    `F = U_K`, `H = (Σ_K V_Kᵀ)ᵀ` ([pgd-method.md §2](pgd-method.md#2-spaceparameter-separated-representation-static-fields--supported)).
 5. **Regression** — build the feature matrix Φ (11 or 14 features) and solve
    `Φ A = H` by least squares ([pgd-method.md §4](pgd-method.md#4-parametric-regression)).
@@ -218,5 +233,5 @@ Reading:
 ## 6. Runtime requirements
 
 - Python ≥ 3.10, `numpy`; `scipy` optional (faster truncated SVD); `tkinter`
-  for the GUI.
+  for the graphical interface only.
 - Memory: about `8 · 3·N_nodes · J` bytes for the snapshot (~ 320 MB for the PP DOE).
