@@ -1,0 +1,9 @@
+{
+  "_doc": "Viscosity descriptors per material: a(T) = a0 + a1*T, b(T) = b0 + b1*T [, c(T) = c0 + c1*T], T in degC. See docs/pgd-method.md section 5.",
+  "PP": [
+    { "name": "PP homopolymer A (PPC5660)",   "density": 0.884, "a0": 10.5315950398, "a1": -0.009017235383, "b0": -0.5018667641, "b1": 0.000933926686 },
+    { "name": "PP copolymer B (RF365MO)",      "density": 0.903, "a0": 10.6548435852, "a1": -0.014016273325, "b0": -0.2400560801, "b1": 0.001979111101 },
+    { "name": "PP blend (A + B)",              "density": 0.897, "a0": 10.5605061515, "a1": -0.012023192693, "b0": -0.3374544809, "b1": 0.001585236081 },
+    { "name": "Recycled PP (rPPC10)",          "density": 0.923, "a0": 10.5348738917, "a1": -0.011924848555, "b0": -0.3459817191, "b1": 0.001613680439 }
+  ]
+}

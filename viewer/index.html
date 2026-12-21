@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>.romi test viewer</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#fff; --txt:#1b1f24; --mut:#5d6773; --line:#dde1e6; --acc:#1f6feb; }
+  * { box-sizing: border-box; }
+  [hidden] { display:none !important; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--txt); font:14px/1.4 system-ui, sans-serif; }
+  #app { display:flex; height:100%; }
+  aside { width:330px; flex:none; overflow:auto; padding:16px; background:var(--panel); border-right:1px solid var(--line); }
+  main { flex:1; position:relative; min-width:0; }
+  #view { position:absolute; inset:0; }
+  h1 { font-size:17px; margin:0 0 4px; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--mut); margin:20px 0 8px; }
+  .row { margin:8px 0; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label span { color:var(--mut); font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; }
+  input[readonly] { background:var(--bg); color:var(--mut); border-style:dashed; cursor:default; font-variant-numeric:tabular-nums; }
+  input[type=text], select { width:100%; padding:5px 6px; border:1px solid var(--line); border-radius:4px; font:inherit; background:#fff; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; }
+  .grid label { font-size:12px; color:var(--mut); }
+  .muted { color:var(--mut); font-size:12px; }
+  #drop { border:1px dashed var(--line); border-radius:6px; padding:10px; text-align:center; color:var(--mut); font-size:12px; cursor:pointer; }
+  #drop.over { border-color:var(--acc); color:var(--acc); }
+  #stats { position:absolute; left:12px; top:12px; background:rgba(255,255,255,.9); border:1px solid var(--line); border-radius:6px; padding:8px 10px; font-size:12px; font-variant-numeric:tabular-nums; }
+  #legend { position:absolute; right:12px; bottom:12px; background:rgba(255,255,255,.9); border:1px solid var(--line); border-radius:6px; padding:8px 10px; font-size:12px; width:220px; }
+  #bar { height:10px; border-radius:3px; margin:4px 0; }
+  #legend .ends { display:flex; justify-content:space-between; font-variant-numeric:tabular-nums; }
+  #overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--mut); font-size:15px; pointer-events:none; }
+  @media (max-width: 760px) {
+    #app { flex-direction:column; }
+    aside { width:100%; max-height:48%; border-right:0; border-bottom:1px solid var(--line); }
+    main { min-height:52%; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <h1>.romi test viewer</h1>
+    <div class="muted">Reduced-order model of an injection-moulded part: displacement field rebuilt in the browser as Σ F<sub>k</sub>(x)·H<sub>k</sub>(p).</div>
+
+    <h2>Model</h2>
+    <div id="drop">Drop a <b>.romi</b> file here or click to open<input id="file" type="file" accept=".romi" hidden></div>
+    <div id="info" class="muted" style="margin-top:6px"></div>
+    <div class="row" id="famRow" hidden><label>Material family</label><select id="family"></select></div>
+
+    <h2>Process</h2>
+    <div class="row"><label>Melt temperature x4 <span id="v_x4"></span></label><input id="x4" type="range" step="0.5"></div>
+    <div class="row"><label>Flow rate x5 <span id="v_x5"></span></label><input id="x5" type="range" step="0.1"></div>
+    <div class="row"><label>Packing pressure x6 <span id="v_x6"></span></label><input id="x6" type="range" step="0.5"></div>
+
+    <h2>Material</h2>
+    <div class="row"><select id="preset"></select></div>
+    <div class="row"><label>Density x1 <span id="v_x1"></span></label><input id="x1" type="range" step="0.001"></div>
+    <div class="muted" style="margin:10px 0 4px">Viscosity descriptors (model inputs, computed from the material and T):</div>
+    <div class="grid">
+      <div><label>a(T) x2</label><input id="x2" type="text" readonly tabindex="-1"></div>
+      <div><label>b(T) x3</label><input id="x3" type="text" readonly tabindex="-1"></div>
+      <div id="x7box" hidden><label>c(T) x7</label><input id="x7" type="text" readonly tabindex="-1"></div>
+    </div>
+    <div id="matnote" class="muted" style="margin-top:6px"></div>
+
+    <h2>Display</h2>
+    <div class="row"><label>Displacement scale <span id="v_scale"></span></label><input id="scale" type="range" min="1" max="10" step="1" value="1"></div>
+    <div class="row"><label><span style="color:inherit">Show mesh edges</span><input id="edges" type="checkbox" checked></label></div>
+  </aside>
+  <main>
+    <div id="view"></div>
+    <div id="overlay">Loading…</div>
+    <div id="stats" hidden></div>
+    <div id="legend" hidden>|u| displacement magnitude (mm)<div id="bar"></div><div class="ends"><span id="lmin"></span><span id="lmax"></span></div></div>
+  </main>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

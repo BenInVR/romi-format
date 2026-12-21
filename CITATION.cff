@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: "If you use the .romi format or this method, please cite it as below, together with the referenced methodological article."
+title: "R3GROUP .romi — reduced-order model format for injection moulding"
+version: "2"
+date-released: "2026-12-21"
+authors:
+  - family-names: Poussard
+    given-names: Benjamin
+    affiliation: "Arts et Métiers (ENSAM)"
+license: MIT
+repository-code: "https://gitlab.ensam.eu/laval/r3group/romi-format"
+keywords: [reduced-order model, PGD, HOSVD, injection moulding, warpage, digital twin]
+preferred-citation:
+  type: article
+  title: "Casting hybrid twin: physics-based reduced order models enriched with data-driven models enabling the highest accuracy in real-time"
+  authors:
+    - family-names: Ammar
+      given-names: Amine
+    - family-names: Ben Saada
+      given-names: Mariem
+    - family-names: Cueto
+      given-names: Elías
+    - family-names: Chinesta
+      given-names: Francisco
+  journal: "International Journal of Material Forming"
+  volume: 17
+  issue: 2
+  year: 2024
+  doi: "10.1007/s12289-024-01812-4"
+references:
+  - type: article
+    title: "Shrinkage porosity prediction empowered by physics-based and data-driven hybrid models"
+    authors:
+      - family-names: Nouri
+        given-names: Madyen
+      - family-names: Artozoul
+        given-names: Julien
+      - family-names: Caillaud
+        given-names: Aude
+      - family-names: Ammar
+        given-names: Amine
+      - family-names: Chinesta
+        given-names: Francisco
+      - family-names: Köser
+        given-names: Ole
+    journal: "International Journal of Material Forming"
+    volume: 15
+    issue: 3
+    year: 2022
+    doi: "10.1007/s12289-022-01677-5"
+  - type: article
+    title: "Regularized regressions for parametric models based on separated representations"
+    authors:
+      - family-names: Sancarlos
+        given-names: Abel
+      - family-names: Champaney
+        given-names: Victor
+      - family-names: Cueto
+        given-names: Elías
+      - family-names: Chinesta
+        given-names: Francisco
+    journal: "Advanced Modeling and Simulation in Engineering Sciences"
+    volume: 10
+    issue: 1
+    year: 2023
+    doi: "10.1186/s40323-023-00240-4"
