@@ -55,9 +55,9 @@ Or with Docker:
 docker run --rm -p 8000:80 -v "$PWD":/usr/share/nginx/html:ro nginx:alpine
 ```
 
-Any `.romi` file can be dropped on the left panel. Opening `viewer/index.html`
-directly from disk also works, by dropping the file (the example is not
-auto-loaded without an HTTP server).
+Any `.romi` file can be dropped on the left panel. The page must be served
+over HTTP (as above): browsers block its JavaScript modules when
+`index.html` is opened directly from disk.
 
 The viewer lets you move the process parameters and the density within the
 validity range of the model (`bounds.json`, i.e. the DOE range), switch
@@ -67,12 +67,15 @@ the melt temperature, and are inputs of the model, not user settings.
 
 ## Python
 
+Python ≥ 3.10 and numpy:
+
 ```bash
 pip install numpy
 python tools/romi_reader.py examples/IPC_PP_demo.romi --eval --x4 245 --x5 20 --x6 35
 ```
 
 ```python
+# run from the tools/ directory, or add it to PYTHONPATH
 from romi_reader import read_romi, evaluate
 r = read_romi("examples/IPC_PP_demo.romi")
 u = evaluate(r.families["PP"], x1=0.90, x2=8.5, x3=-0.29, x4=235, x5=20, x6=35)

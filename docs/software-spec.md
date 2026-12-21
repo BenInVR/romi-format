@@ -182,14 +182,26 @@ Reading:
 - **Process parameters (interpolation inside the DOE)**: about 1.3 % mean
   error on runs not used for training. Beyond 6–8 modes the error is limited
   by the regression, not by the number of modes.
-- **New material (leave-one-material-out, K = 10)**: 3.4–4.6 % mean error for
-  materials whose descriptors lie inside the range of the others (copolymer,
-  blends), but very large errors (14 % to > 100 %) for the materials at the
-  edges of the descriptor range (lowest density, recycled grade). The
-  quadratic regression must not be used to **extrapolate** in density or
-  viscosity: clients should keep the inputs inside `bounds.json` (the web
-  viewer enforces it), and a new material should be covered by the DOE
-  materials.
+- **New material (leave-one-material-out, K = 10)**: all runs of one material
+  entry are removed from training, then predicted.
+
+  | Held-out material | Density (g/cm³) | a(235 °C) | b(235 °C) | Mean error |
+  |---|---|---|---|---|
+  | RF365MO (2 entries) | 0.903 / 0.901 | 7.36 | 0.225 | 3.4 % |
+  | PPC5660 + RF365MO blend (2 entries) | 0.897 / 0.901 | 7.74 | 0.035 | 3.8–4.6 % |
+  | PPC5660, generic | 0.901 | 8.41 | −0.282 | 14 % |
+  | PPC5660, IPC | 0.884 | 8.41 | −0.282 | 46 % |
+  | Recycled PP (rPPC10) | 0.923 | 7.73 | 0.033 | 436 % |
+
+  A new material close to the DOE materials is predicted within a few
+  percent. When the held-out material is alone at one end of the descriptor
+  space (the only density above 0.903 for the recycled grade, the lowest
+  density and most extreme viscosity law for PPC5660-IPC), the quadratic
+  regression extrapolates and the error explodes. With only 4 distinct
+  viscosity laws in this DOE, this behaviour is not fully predictable from
+  the descriptors alone. Clients must keep the inputs inside `bounds.json`
+  (the web viewer enforces it), and a new material should lie within the
+  range of the DOE materials.
 
 ## 5. Acceptance tests
 

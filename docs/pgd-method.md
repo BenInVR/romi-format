@@ -171,7 +171,7 @@ $$
 \eta = \frac{\eta_0}{1 + (\eta_0\dot\gamma/\tau^*)^{1-n}}
 $$
 
-(`T` in K, `D3 = 0`), at shear rates 1, 10, 50, 100, 200, 300, 1000, 2000, 5500,
+(`T` in K; the pressure-dependent term `D3·p` of the reference temperature `D2 + D3·p` is neglected, `p = 0`), at shear rates 1, 10, 50, 100, 200, 300, 1000, 2000, 5500,
 6000, 6500, 7000, 8000, 8500, 9000, 9500, 10000, 100000 s⁻¹ and temperatures
 `T_min`, `(T_min+T_max)/2`, `T_max`.
 
