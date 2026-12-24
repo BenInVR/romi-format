@@ -8,9 +8,9 @@ an injection-moulded part, obtained from a design of experiments (DOE) of
 process simulations with a PGD / high-order SVD separated representation and a
 regression on process and material descriptors.
 
-[![30-second explainer: from a DOE to a real-time prediction tool](media/romi_explainer_poster.png)](media/romi_explainer.mp4)
+[![30-second explainer: from a DOE to a real-time prediction tool](media/romi_explainer_poster.png)](https://beninvr.github.io/romi-format/media/romi_explainer.mp4)
 
-*▶ [Watch the 30-second explainer](media/romi_explainer.mp4): from a DOE of 245 simulations (4.3 GB) to a 7.9 MB `.romi` file in 25 s, then real-time prediction in the browser.*
+*▶ [Watch the 30-second explainer](https://beninvr.github.io/romi-format/media/romi_explainer.mp4): from a DOE of 245 simulations (4.3 GB) to a 7.9 MB `.romi` file in 25 s, then real-time prediction in the browser.*
 
 ## Contents
 
@@ -42,6 +42,8 @@ field is a single matrix–vector product (about 1 ms in a browser).
 
 The viewer is a static page (HTML + JavaScript, [three.js](https://threejs.org) from a CDN):
 the `.romi` file is read and the model evaluated entirely in the browser.
+
+**Online: [https://beninvr.github.io/romi-format/viewer/](https://beninvr.github.io/romi-format/viewer/)** (no installation). To run it locally:
 
 ```bash
 git clone https://github.com/BenInVR/romi-format.git
