@@ -8,7 +8,9 @@ an injection-moulded part, obtained from a design of experiments (DOE) of
 process simulations with a PGD / high-order SVD separated representation and a
 regression on process and material descriptors.
 
-[![30-second explainer: from a DOE to a real-time prediction tool](media/romi_explainer_poster.png)](https://beninvr.github.io/romi-format/media/romi_explainer.mp4)
+https://github.com/user-attachments/assets/dd712868-a19a-47c1-8c62-a0b3944c5d90
+
+
 
 *▶ [Watch the 30-second explainer](https://beninvr.github.io/romi-format/media/romi_explainer.mp4): from a DOE of 245 simulations (4.3 GB) to a 7.9 MB `.romi` file in 25 s, then real-time prediction in the browser.*
 
