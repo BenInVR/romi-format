@@ -20,6 +20,9 @@
     "digital twin",
     "file format"
   ],
+  "communities": [
+    { "identifier": "r3group" }
+  ],
   "grants": [
     { "id": "10.13039/501100000780::101091869" }
   ],
