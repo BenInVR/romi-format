@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use the .romi format or this method, please cite it as below, together with the referenced methodological article."
 title: "R3GROUP .romi — reduced-order model format for injection moulding"
-version: "2"
-date-released: "2026-12-21"
+version: "2.0.0"
+date-released: "2026-12-24"
 authors:
   - family-names: Poussard
     given-names: Benjamin

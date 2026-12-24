@@ -1,0 +1,52 @@
+{
+  "upload_type": "software",
+  "title": "R3GROUP .romi — reduced-order model format for injection moulding",
+  "version": "2.0.0",
+  "description": "<p>Open specification of the <code>.romi</code> file format and of the software that builds it: a parametric reduced-order model of the final 3D displacement (warpage) of an injection-moulded part, obtained from a design of experiments (DOE) of process simulations with a PGD / high-order SVD separated representation and a regression on process and material descriptors.</p><p>Contents: binary specification of the <code>.romi</code> package (v2), equations of the method, specification of the model builder, reference model builder (Python), reference reader and accuracy study, static web viewer (three.js) and an example model of a polypropylene part (53 647 nodes, 10 modes).</p><p>Online viewer: <a href=\"https://beninvr.github.io/romi-format/viewer/\">https://beninvr.github.io/romi-format/viewer/</a></p>",
+  "creators": [
+    {
+      "name": "Poussard, Benjamin",
+      "affiliation": "Arts et Métiers (ENSAM)"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "reduced-order model",
+    "PGD",
+    "HOSVD",
+    "injection moulding",
+    "warpage",
+    "digital twin",
+    "file format"
+  ],
+  "grants": [
+    { "id": "10.13039/501100000780::101091869" }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/s12289-024-01812-4",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s12289-022-01677-5",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1186/s40323-023-00240-4",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://github.com/BenInVR/romi-format/blob/main/docs/romi-format.md",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "language": "eng"
+}
