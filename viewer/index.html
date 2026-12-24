@@ -8,11 +8,13 @@
   :root { --bg:#f6f7f9; --panel:#fff; --txt:#1b1f24; --mut:#5d6773; --line:#dde1e6; --acc:#1f6feb; }
   * { box-sizing: border-box; }
   [hidden] { display:none !important; }
-  html, body { margin:0; height:100%; background:var(--bg); color:var(--txt); font:14px/1.4 system-ui, sans-serif; }
+  html, body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--txt); font:14px/1.4 system-ui, sans-serif; }
   #app { display:flex; height:100%; }
   aside { width:330px; flex:none; overflow:auto; padding:16px; background:var(--panel); border-right:1px solid var(--line); }
   main { flex:1; position:relative; min-width:0; }
-  #view { position:absolute; inset:0; }
+  #view { position:absolute; inset:0; overflow:hidden; }
+  /* fractional display scaling (e.g. 125 %) can round the canvas 1 px larger than #view */
+  #view canvas { position:absolute; inset:0; }
   h1 { font-size:17px; margin:0 0 4px; }
   h2 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--mut); margin:20px 0 8px; }
   .row { margin:8px 0; }
