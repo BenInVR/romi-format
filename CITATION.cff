@@ -8,7 +8,7 @@ authors:
     given-names: Benjamin
     affiliation: "Arts et Métiers (ENSAM)"
 license: MIT
-repository-code: "https://gitlab.ensam.eu/laval/r3group/romi-format"
+repository-code: "https://github.com/BenInVR/romi-format"
 keywords: [reduced-order model, PGD, HOSVD, injection moulding, warpage, digital twin]
 preferred-citation:
   type: article

@@ -8,9 +8,9 @@ an injection-moulded part, obtained from a design of experiments (DOE) of
 process simulations with a PGD / high-order SVD separated representation and a
 regression on process and material descriptors.
 
-![30-second explainer: from a DOE to a real-time prediction tool](media/romi_explainer.mp4)
+[![30-second explainer: from a DOE to a real-time prediction tool](media/romi_explainer_poster.png)](media/romi_explainer.mp4)
 
-*From a DOE of 245 simulations (4.3 GB) to a 7.9 MB `.romi` file in 25 s, then real-time prediction in the browser.*
+*▶ [Watch the 30-second explainer](media/romi_explainer.mp4): from a DOE of 245 simulations (4.3 GB) to a 7.9 MB `.romi` file in 25 s, then real-time prediction in the browser.*
 
 ## Contents
 
@@ -44,7 +44,7 @@ The viewer is a static page (HTML + JavaScript, [three.js](https://threejs.org) 
 the `.romi` file is read and the model evaluated entirely in the browser.
 
 ```bash
-git clone https://gitlab.ensam.eu/laval/r3group/romi-format.git
+git clone https://github.com/BenInVR/romi-format.git
 cd romi-format
 python -m http.server 8000
 # open http://localhost:8000/viewer/   (loads examples/IPC_PP_demo.romi)
