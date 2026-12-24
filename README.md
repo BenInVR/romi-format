@@ -1,5 +1,7 @@
 <img src="media/regroup_logo.png" alt="R3GROUP" height="60">
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25595353.svg)](https://doi.org/10.5281/zenodo.25595353)
+
 # `.romi` — reduced-order models for injection moulding
 
 Open specification of the `.romi` file format and of the software that builds
@@ -101,7 +103,11 @@ deformed = r.mesh.positions + u          # (n_nodes, 3), mm
 
 ## How to cite
 
-Please cite the reference article of the method:
+To cite the `.romi` format and software (all versions; each release also has its own DOI on Zenodo):
+
+> B. Poussard. *R3GROUP .romi — reduced-order model format for injection moulding.* Zenodo. [doi:10.5281/zenodo.25595353](https://doi.org/10.5281/zenodo.25595353)
+
+Please also cite the reference article of the method:
 
 > A. Ammar, M. Ben Saada, E. Cueto, F. Chinesta. *Casting hybrid twin: physics-based reduced order models enriched with data-driven models enabling the highest accuracy in real-time.* International Journal of Material Forming 17(2), 2024. [doi:10.1007/s12289-024-01812-4](https://doi.org/10.1007/s12289-024-01812-4)
 

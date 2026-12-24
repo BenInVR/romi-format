@@ -8,6 +8,7 @@ authors:
     given-names: Benjamin
     affiliation: "Arts et Métiers (ENSAM)"
 license: MIT
+doi: "10.5281/zenodo.25595353"
 repository-code: "https://github.com/BenInVR/romi-format"
 keywords: [reduced-order model, PGD, HOSVD, injection moulding, warpage, digital twin]
 preferred-citation:
